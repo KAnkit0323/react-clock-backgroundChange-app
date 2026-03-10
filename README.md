@@ -1,16 +1,171 @@
-# React + Vite
+# React Live Clock App ⏰
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple **React application built with Vite** that displays a **real-time digital clock** and allows users to dynamically change the background color of the clock using input.
 
-Currently, two official plugins are available:
+This project demonstrates the usage of important **React Hooks like `useState` and `useEffect`**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* ⏰ Real-time digital clock
+* 🎨 Dynamic background color change
+* ⚛️ Built using React functional components
+* 🔄 Automatic clock update every second
+* 🧠 Demonstrates React Hooks (`useState`, `useEffect`)
+* ⚡ Fast development with Vite
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Technologies Used
+
+* React
+* Vite
+* JavaScript (ES6+)
+* CSS
+
+---
+
+## 📂 Project Structure
+
+```
+react-clock-app
+│
+├── src
+│   ├── App.jsx
+│   ├── Clock.jsx
+│   ├── App.css
+│
+├── public
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+## ⚙️ How It Works
+
+The application consists of two main components:
+
+### 1️⃣ App Component
+
+* Handles user input
+* Stores the color entered by the user
+* Passes the color as a **prop** to the Clock component
+
+Example:
+
+```javascript
+<Clock color={text} />
+```
+
+---
+
+### 2️⃣ Clock Component
+
+The Clock component:
+
+* Uses **`useState`** to store the current time
+* Uses **`useEffect`** with `setInterval` to update the time every second
+* Displays the current system time using:
+
+```javascript
+time.toLocaleTimeString()
+```
+
+---
+
+## ⏱️ React Hooks Used
+
+### useState
+
+Used for storing:
+
+* Current time
+* Input value from the user
+
+Example:
+
+```javascript
+const [time, setTime] = useState(new Date());
+```
+
+---
+
+### useEffect
+
+Used to create a timer that updates every second.
+
+Example:
+
+```javascript
+useEffect(() => {
+  const timer = setInterval(() => {
+    setTime(new Date());
+  }, 1000);
+
+  return () => clearInterval(timer);
+}, []);
+```
+
+---
+
+## ▶️ How to Run the Project
+
+Clone the repository:
+
+```
+git clone https://github.com/your-username/react-clock-app.git
+```
+
+Go to the project folder:
+
+```
+cd react-clock-app
+```
+
+Install dependencies:
+
+```
+npm install
+```
+
+Start the development server:
+
+```
+npm run dev
+```
+
+Open the browser at:
+
+```
+http://localhost:5173
+```
+
+---
+
+## 📸 Example Usage
+
+1. Enter a color name in the input field
+2. The clock background changes to that color
+3. The clock updates automatically every second
+
+Example colors you can try:
+
+* red
+* blue
+* yellow
+* green
+* orange
+
+---
+
+## 👨‍💻 Author
+
+**Ankit K. Meel**
+
+---
+
+⭐ If you like this project, consider giving it a star on GitHub!
